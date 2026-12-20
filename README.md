@@ -1,5 +1,5 @@
 # Tugas
-Nama  : M. IRFAN\n
+Nama  : M. IRFAN
 Nim   : 202515035
 
 ## Cara Run
