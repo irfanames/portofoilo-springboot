@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 ﻿# Muhammad Irfan
+
 Port website [EkiZR/Portofolio_V5](https://github.com/EkiZR/Portofolio_V5) ke Spring Boot, Spring MVC, Thymeleaf, CSS, dan JavaScript. Repository React yang menjadi referensi UI dicantumkan lewat tautan di atas; folder referensinya tidak diperlukan untuk menjalankan aplikasi Spring Boot ini. Halaman publik mencakup navbar, hero, About, statistik, tab Projects / Certificates / Tech Stack, halaman detail, form kontak, dan tautan sosial.
 
 ## Menjalankan aplikasi
