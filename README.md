@@ -1,10 +1,10 @@
-# Muhammad Irfan
+# Tugas
+Nama  :
+Nim   :
 
-Port website [EkiZR/Portofolio_V5](https://github.com/EkiZR/Portofolio_V5) ke Spring Boot, Spring MVC, Thymeleaf, CSS, dan JavaScript. Repository React yang menjadi referensi UI dicantumkan lewat tautan di atas; folder referensinya tidak diperlukan untuk menjalankan aplikasi Spring Boot ini. Halaman publik mencakup navbar, hero, About, statistik, tab Projects / Certificates / Tech Stack, halaman detail, form kontak, dan tautan sosial.
+## Cara Run
 
-## Menjalankan aplikasi
-
-Persyaratan: Java 17 atau lebih baru.
+Persyaratan: Java 25
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -14,7 +14,7 @@ Buka `http://localhost:8080`. Login admin tersedia di `/shea`; akun demo awal `a
 
 ## Data dan aset
 
-Nama, ringkasan profil, pendidikan, pengalaman, dan daftar keahlian diambil dari halaman Google Sites yang diberikan. Halaman itu belum mencantumkan NIM, program studi, email, atau tautan GitHub; foto yang tampil masih placeholder. Proyek dan sertifikat masih data contoh karena tidak ada datanya di halaman sumber. Repository React referensi mengambil konten admin dari Supabase, tetapi data dan konfigurasi Supabase tidak disertakan di GitHub. Port Spring memakai penyimpanan memori; perubahan melalui dashboard kembali ke data awal saat aplikasi dimulai ulang. GIF hero dan foto placeholder yang dipakai halaman tersimpan di `src/main/resources/static`.
+--
 
 ## Endpoint REST
 
