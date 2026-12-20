@@ -1,0 +1,44 @@
+﻿# Maven build output and local dependency cache
+target/
+.m2/
+.maven-home/
+.mvn/wrapper/maven-wrapper.jar
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+application-local.properties
+
+# Logs and generated reports
+*.log
+/logs/
+/coverage/
+/surefire-reports/
+
+# Local IDE and OS files
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Reference-only React repository (the Spring Boot app does not need it)
+/reference-source/
+
+# Generated build folders
+/build/
+/dist/
+/out/
+/nbbuild/
+/nbdist/
+/.gradle/

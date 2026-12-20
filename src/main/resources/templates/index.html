@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#030014">
+  <meta name="description" content="Portofolio pengembangan web, proyek, dan keahlian teknologi.">
+  <title th:text="${profile.name} + ' — Portfolio'">Muhammad Irfan — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/reference.css(v=19)}"><script defer th:src="@{/js/theme.js(v=5)}"></script><script defer th:src="@{/js/portfolio.js(v=10)}"></script>
+</head>
+<body>
+  <div class="welcome-screen" aria-hidden="true"><div class="welcome-inner"><p>WELCOME TO MY PORTFOLIO</p><strong>Muhammad Irfan<span>|</span></strong><div class="welcome-progress"><i></i></div></div></div>
+  <div class="page-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="topbar"><a class="logo" href="#Home">Irfan</a><button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Navigasi utama"><a href="#Home">Home</a><a href="#About">About</a><a href="#Portofolio">Portofolio</a><a href="#Contact">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false"><svg class="theme-icon theme-icon-palette" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h.6a1.4 1.4 0 0 0 1.1-2.3 1.5 1.5 0 0 1 1.2-2.5h1.6a4.5 4.5 0 0 0 4.5-4.5C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/><circle cx="17.5" cy="11.5" r="1"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
+  <main>
+    <section class="hero" id="Home"><div class="hero-copy">
+      <div class="ready-badge"><span>✦</span> Ready to Innovate</div>
+      <h1><span>Network &amp; Systems</span><br><em>Specialist</em></h1>
+      <p class="type-line"><span class="typed-role" data-words="Software Engineering|Network Infrastructure">Software Engineering</span><i></i></p>
+      <p class="hero-description" th:text="${profile.headline}">Network &amp; Systems Specialist | Software Engineering</p>
+      <div class="hero-actions"><a class="gradient-button" href="#Portofolio">Projects <b>↗</b></a><a class="gradient-button" href="#Contact">Contact <b>✉</b></a></div>
+    </div><div class="hero-art"><div class="art-glow"></div><img th:src="@{/Animation1.gif}" alt="Animasi developer sedang bekerja di komputer"></div></section>
+
+    <section class="about section-pad" id="About"><header class="section-title"><h2>About Me</h2></header>
+      <div class="about-grid"><div class="portrait-wrap"><div class="portrait-glow"></div><img class="portrait" th:src="@{/default-avatar.jpg}" alt="Placeholder foto profil Muhammad Irfan" loading="lazy"></div>
+        <div class="about-copy"><h3><span>Hello, I'm</span><br><strong th:text="${profile.name}">Muhammad Irfan</strong></h3><p class="about-text" th:text="${profile.about}">Tentang profil Muhammad Irfan.</p>
+          <div class="profile-history"><section><h4>Education</h4><article th:each="education : ${profile.education}"><b th:text="${education.institution}">Institution</b><span th:text="${education.program}">Program</span><small th:text="${education.period}">Period</small></article></section><section><h4>Professional Experience</h4><article th:each="experience : ${profile.experience}"><b th:text="${experience.title}">IT Department Intern</b><span th:text="${experience.organization}">Organization</span><ul><li th:each="responsibility : ${experience.responsibilities}" th:text="${responsibility}">Responsibility</li></ul></article></section></div>
+          <div class="stat-grid"><article><span class="stat-icon">⌘</span><b th:text="${#lists.size(projects)}">0</b><strong>Total Projects</strong><small>Portfolio projects</small></article><article><span class="stat-icon">✧</span><b th:text="${#lists.size(skills)}">6</b><strong>Skills</strong><small>Areas of learning and experience</small></article><article><span class="stat-icon">◎</span><b th:text="${#lists.size(profile.experience)}">1</b><strong>Experience</strong><small>IT Department internship</small></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio section-pad" id="Portofolio"><header class="section-title"><h2>Portfolio Showcase</h2><p>Explore my journey through projects, certifications, and technical expertise. Each section represents a milestone in my continuous learning path.</p></header>
+      <div class="portfolio-shell"><div class="portfolio-tabs" role="tablist" aria-label="Portfolio"><button class="portfolio-tab active" type="button" role="tab" aria-selected="true" data-panel="projects">⌘ <span>Projects</span></button><button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-panel="certificates">✧ <span>Certificates</span></button><button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-panel="tech">▦ <span>Tech Stack</span></button></div>
+      <div class="portfolio-panel" id="projects-panel"><div class="project-grid"><article class="project-card" th:each="project, iter : ${projects}" th:attr="data-index=${iter.index}"><a class="project-image" th:href="@{/project/{slug}(slug=${project.slug})}"><div class="project-placeholder" th:classappend="' project-tone-' + ${iter.index % 4}"><span th:text="'PROJECT / 0' + ${iter.count}">PROJECT / 01</span><b th:text="${project.name}">Project title</b><small th:text="${project.technology}">Technology</small></div><span class="project-open">↗</span></a><div class="project-card-copy"><h3 th:text="${project.name}">Project title</h3><p th:text="${project.description}">Description</p><a class="project-more" th:href="@{/project/{slug}(slug=${project.slug})}">View details <span>↗</span></a></div></article></div><p class="empty-state" th:if="${#lists.isEmpty(projects)}">Belum ada proyek yang ditambahkan.</p><button class="show-more" type="button" data-show-more="projects" hidden>See More <span>⌄</span></button></div>
+      <div class="portfolio-panel" id="certificates-panel" hidden><div class="certificate-grid"><article class="certificate-card" th:each="certificate : ${certificates}"><img th:if="${certificate.imageUrl != null and !certificate.imageUrl.isEmpty()}" th:src="${certificate.imageUrl}" alt="Sertifikat" loading="lazy"><div th:unless="${certificate.imageUrl != null and !certificate.imageUrl.isEmpty()}" class="certificate-placeholder"><span>✧</span><small th:text="${certificate.year}">2025</small></div><p th:text="${certificate.issuer}">Issuer</p><h3 th:text="${certificate.title}">Certificate title</h3></article></div><p class="empty-state" th:if="${#lists.isEmpty(certificates)}">Belum ada sertifikat yang ditambahkan.</p><button class="show-more" type="button" data-show-more="certificates" hidden>See More <span>⌄</span></button></div>
+      <div class="portfolio-panel" id="tech-panel" hidden><div class="tech-grid"><article class="skill-item" th:each="skill : ${skills}"><div class="skill-heading"><b th:text="${skill.name}">Java</b><strong th:text="|${skill.proficiency}%|">45%</strong></div><small th:text="${skill.category}">Software Engineering</small><div class="skill-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" th:attr="aria-valuenow=${skill.proficiency},aria-label=${skill.name}"><span th:style="|width: ${skill.proficiency}%|"></span></div></article></div></div>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="Contact"><header class="section-title"><h2>Hubungi Saya</h2><p>Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.</p></header><div class="contact-grid"><div class="contact-card"><div class="contact-card-heading"><div><h3>Hubungi</h3><p>Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.</p></div><span>◌</span></div><form th:action="@{/contact}" th:object="${contactMessage}" method="post"><label><span>Nama</span><input th:field="*{name}" placeholder="Nama Anda" required></label><label><span>Email</span><input type="email" th:field="*{email}" placeholder="Email Anda" required></label><label><span>Pesan</span><textarea th:field="*{message}" placeholder="Pesan Anda" rows="4" required></textarea></label><small class="form-error" th:if="${contactError}" th:text="${contactError}"></small><button class="gradient-submit" type="submit">➤ <span>Kirim Pesan</span></button></form></div>
+        <div class="social-connect-card"><div class="social-connect-title"><div><h3>Connect With Me</h3><p>Temukan dan hubungi saya di media sosial.</p></div><span>↗</span></div><div class="social-card-list">
+          <a class="social-card-link social-linkedin" href="https://www.linkedin.com/in/irfanames/" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">in</span><span class="social-card-copy"><b>Let's Connect</b><small>LinkedIn · @irfanames</small></span><span class="social-card-arrow" aria-hidden="true">↗</span></a>
+          <div class="social-card-grid">
+            <a class="social-card-link social-instagram" href="https://www.instagram.com/irfanames/" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">◎</span><span class="social-card-copy"><b>Instagram</b><small>@irfanames</small></span></a>
+            <a class="social-card-link social-youtube" href="https://www.youtube.com/@irfanames" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">▶</span><span class="social-card-copy"><b>YouTube</b><small>@irfanames</small></span></a>
+            <a class="social-card-link social-github" href="https://github.com/irfanames" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">⌘</span><span class="social-card-copy"><b>GitHub</b><small>@irfanames</small></span></a>
+            <a class="social-card-link social-tiktok" href="https://www.tiktok.com/@irfanames" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">♪</span><span class="social-card-copy"><b>TikTok</b><small>@irfanames</small></span></a>
+            <a class="social-card-link social-email" th:href="|mailto:${profile.email}|"><span class="social-card-icon">✉</span><span class="social-card-copy"><b>Email</b><small th:text="${profile.email}">bisnis@irfanames.com</small></span></a>
+          </div>
+        </div></div>
+      </div></section>
+  </main>
+  <footer class="footer footer-compact"><p>© 2026 Muhammad Irfan</p></footer>
+</body></html>

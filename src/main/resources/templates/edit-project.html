@@ -1,0 +1,7 @@
+﻿<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Edit Proyek â€” Portofolio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" th:href="@{/css/reference.css(v=21)}"></head>
+<body class="auth-page"><main class="auth-shell edit-shell"><a class="brand" th:href="@{/dashboard}"><span class="brand-mark">A<span>.</span></span><span class="brand-name">PORTOFOLIO<small>ADMIN STUDIO</small></span></a><div class="auth-card edit-card"><p class="eyebrow">DASHBOARD / PROJECTS</p><h1>Edit <em>proyek.</em></h1><p>Perbarui informasi yang tampil pada kartu proyek.</p><form th:action="@{/dashboard/projects/{id}/edit(id=${project.id})}" th:object="${project}" method="post"><label>Nama proyek<input th:field="*{name}" required></label><label>Kategori<input th:field="*{category}" required></label><label>Teknologi<input th:field="*{technology}" required></label><label>URL proyek<input th:field="*{link}"></label><label>Deskripsi<textarea th:field="*{description}" rows="4" required></textarea></label><button class="button button-primary" type="submit">Simpan perubahan <span>â†—</span></button></form><a class="auth-back" th:href="@{/dashboard#projects}">â† Kembali ke dashboard</a></div></main></body>
+</html>
+
+
