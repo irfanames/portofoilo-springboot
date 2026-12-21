@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Portofolio M. Irfan - Spring Boot
 
 ## Identitas dan tugas
