@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Portofolio M. Irfan - Spring Boot
 
 ## Identitas dan tugas
@@ -16,6 +17,15 @@ Aplikasi portofolio pribadi yang dirender dengan Spring Boot dan Thymeleaf. Apli
 ## Menjalankan aplikasi
 
 Persyaratan: Java 17 atau lebih baru dan Maven Wrapper.
+=======
+# Tugas
+Nama  : M. IRFAN
+Nim   : 202515035
+
+## Cara Run
+
+Persyaratan: Java 25
+>>>>>>> 198a5440f0a78b517606c0df9d8df1d6210666a4
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -25,6 +35,7 @@ Buka `http://localhost:8080`. Halaman login admin ada di `/shea`. Kredensial dem
 
 ## Struktur proyek
 
+<<<<<<< HEAD
 ```text
 src/main/java/com/example/demo/
 â”œâ”€â”€ controller/   # Halaman, REST API, dan admin
@@ -36,6 +47,9 @@ src/main/resources/
 ```
 
 Data proyek, sertifikat, dan profil disimpan dalam memori oleh `PortfolioService`. Perubahan dari dashboard akan kembali ke data awal saat aplikasi dimulai ulang.
+=======
+--
+>>>>>>> 198a5440f0a78b517606c0df9d8df1d6210666a4
 
 ## Endpoint REST
 
