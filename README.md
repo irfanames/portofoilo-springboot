@@ -16,10 +16,6 @@ Aplikasi portofolio pribadi yang dirender dengan Spring Boot dan Thymeleaf. Apli
 ## Menjalankan aplikasi
 
 Persyaratan: Java 17 atau lebih baru dan Maven Wrapper.
-=======
-# Tugas
-Nama  : M. IRFAN
-Nim   : 202515035
 
 ## Cara Run
 
