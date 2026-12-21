@@ -6,10 +6,14 @@ public class Certificate {
 	private String issuer;
 	private String year;
 	private String imageUrl;
+	private String link;
 
 	public Certificate() {}
 	public Certificate(Long id, String title, String issuer, String year, String imageUrl) {
-		this.id = id; this.title = title; this.issuer = issuer; this.year = year; this.imageUrl = imageUrl;
+		this(id, title, issuer, year, imageUrl, "");
+	}
+	public Certificate(Long id, String title, String issuer, String year, String imageUrl, String link) {
+		this.id = id; this.title = title; this.issuer = issuer; this.year = year; this.imageUrl = imageUrl; this.link = link;
 	}
 	public Long getId() { return id; }
 	public void setId(Long id) { this.id = id; }
@@ -21,4 +25,6 @@ public class Certificate {
 	public void setYear(String year) { this.year = year; }
 	public String getImageUrl() { return imageUrl; }
 	public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+	public String getLink() { return link; }
+	public void setLink(String link) { this.link = link; }
 }

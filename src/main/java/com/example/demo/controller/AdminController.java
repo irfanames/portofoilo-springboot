@@ -1,4 +1,4 @@
-﻿package com.example.demo.controller;
+package com.example.demo.controller;
 
 import com.example.demo.model.Certificate;
 import com.example.demo.model.Project;
@@ -100,7 +100,6 @@ public class AdminController {
 		portfolioService.deleteCertificate(id);
 		return "redirect:/dashboard#certificates";
 	}
-
 }
 
 

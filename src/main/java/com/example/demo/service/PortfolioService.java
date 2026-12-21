@@ -25,7 +25,7 @@ public class PortfolioService {
 			"Muhammad Irfan", "202515035", "Teknologi Rekayasa Perangkat Lunak",
 			"Network & Systems Specialist | Software Engineering",
 			"Hello! I'm Muhammad Irfan, a tech enthusiast focused on the synergy between Network Infrastructure and Software Development. Having graduated from SMK Negeri 1 Kotabaru in Computer and Network Engineering, I possess a solid foundation in IT infrastructure. I am currently a student at Politeknik Kelapa Sawit Citra Widya Edukasi. My goal is to bridge the gap between hardware connectivity and software logic, ensuring that applications are built on secure and optimized network environments.",
-			"bisnis@irfanames.com", "", "Indonesia",
+			"bisnis@irfanames.com", "https://github.com/irfanames", "Indonesia",
 			List.of(
 					new Profile.Education("Saat ini", "Politeknik Kelapa Sawit Citra Widya Edukasi", "Mahasiswa", ""),
 					new Profile.Education("Lulus", "SMK Negeri 1 Kotabaru", "Teknik Komputer dan Jaringan", "")),
@@ -44,12 +44,30 @@ public class PortfolioService {
 			new Skill("System Design", "Software Engineering", 35));
 
 	public PortfolioService() {
-		projects.add(new Project(1L, "Sistem Absensi", "Aplikasi pencatatan kehadiran berbasis web dengan alur input dan rekap data yang sederhana.", "Java, Spring Boot, Thymeleaf", "", "Web App"));
-		projects.add(new Project(2L, "Katalog Produk", "Katalog digital untuk menampilkan informasi produk secara terstruktur dan mudah dijelajahi.", "HTML, CSS, JavaScript", "", "Frontend"));
-		projects.add(new Project(3L, "API Inventaris", "REST API untuk mengelola data inventaris dengan endpoint baca, tambah, ubah, dan hapus.", "Java, Spring Boot, REST", "", "Backend"));
-		certificates.add(new Certificate(1L, "Dasar Pemrograman Java", "Dicoding Indonesia", "2025", ""));
-		certificates.add(new Certificate(2L, "Belajar Dasar Web", "Dicoding Indonesia", "2025", ""));
-		certificates.add(new Certificate(3L, "Dasar Git dengan GitHub", "Dicoding Indonesia", "2025", ""));
+		projects.add(new Project(
+				1L,
+				"Sistem Manajemen Pertanian (SIMTAN)",
+				"Sistem informasi berbasis Java untuk manajemen hulu ke hilir sektor pertanian, mencakup manajemen lahan, pencatatan tanaman, panen, penjualan & stok otomatis, hingga analisis keuangan kas.",
+				"Java, OOP, File I/O",
+				"https://github.com/irfanames/SistemManajemenPertanian",
+				"Java App"));
+		projects.add(new Project(
+				2L,
+				"Portofolio Web Spring Boot",
+				"Aplikasi portofolio web pribadi berbasis Spring Boot dan Thymeleaf lengkap dengan endpoint REST API CRUD, validasi input, tema gelap/terang, serta dashboard admin.",
+				"Java, Spring Boot, Thymeleaf, REST API, CSS",
+				"https://github.com/irfanames/portofoilo-springboot",
+				"Web App"));
+		projects.add(new Project(
+				3L,
+				"Termux WhatsApp Bot",
+				"Bot otomasi WhatsApp berbasis Node.js untuk lingkungan Termux dengan berbagai fitur seperti pembuat stiker, manajemen grup, pengumuman, dan perintah utilitas otomatis.",
+				"JavaScript, Node.js, Baileys, Termux",
+				"https://github.com/irfanames/TERMUX-WHATSAPP-BOT",
+				"Automation Bot"));
+		certificates.add(new Certificate(1L, "Data Science", "BISA AI Academy", "2026", "", ""));
+		certificates.add(new Certificate(2L, "Cloud Computing", "BISA AI Academy", "2026", "", ""));
+		certificates.add(new Certificate(3L, "Networking Competition — E-TIME 2026", "Politeknik Negeri Jakarta", "2026", "", "https://drive.google.com/file/d/1DgSZFQsMjacNs0sCOH9FtCb8DHJs1DEB/view?usp=sharing"));
 	}
 
 	public Profile getProfile() { return profile; }
@@ -78,6 +96,7 @@ public class PortfolioService {
 	}
 	public synchronized boolean deleteCertificate(Long id) { return certificates.removeIf(certificate -> certificate.getId().equals(id)); }
 	public synchronized void addMessage(ContactMessage message) { messages.add(message); }
+	public synchronized List<ContactMessage> getMessages() { return new ArrayList<>(messages); }
 
 	private int indexOfProject(Long id) {
 		for (int index = 0; index < projects.size(); index++) {
